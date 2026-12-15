@@ -105,7 +105,17 @@ async function loadDay(d){
   function formatCitation(value){
    let citation=String(value||'');
    for(const [name,abbr] of Object.entries(bookNames).sort((a,b)=>b[0].length-a[0].length)){
-    citation=citation.replace(new RegExp('\\b'+name.replace(/[.*+?^${}()|[\\]\\\\]/g,'\\\\  const refs=data.readings||[];
+    citation=citation.replace(new RegExp('\\\\b'+name+'\\\\b','gi'),abbr);
+   }
+   citation=citation.replace(/\\s+and\\s+/gi,' y ');
+   const colon=citation.indexOf(':');
+   if(colon!==-1){
+    const head=citation.slice(0,colon).trim();
+    const verses=citation.slice(colon+1).replace(/,\\s*/g,'.').trim();
+    citation=head+', '+verses;
+   }
+   return citation;
+  }
   const find=id=>refs.find(r=>r.id===id)?.citation||'No hay referencia registrada para esta celebración.';
   $('first-reading').textContent=find('first-reading');$('psalm').textContent=find('responsorial-psalm');$('gospel').textContent=find('gospel');
   const second=refs.find(r=>r.id==='second-reading');if(second){$('second-card').hidden=false;$('second-reading').textContent=second.citation}')+'\\b','gi'),abbr);
