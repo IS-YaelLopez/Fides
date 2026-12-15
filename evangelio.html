@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Evangelio, lecturas de la Misa y calendario litúrgico católico para México.">
+<title>Evangelio de hoy | Fides</title>
+<style>
+:root{color-scheme:light;--bg:#f7f2e8;--ink:#42382b;--gold:#806334;--panel:#ffffffa8;--line:#c8b58e;--muted:#655b4d}
+html[data-theme=dark]{color-scheme:dark;--bg:#201e1a;--ink:#f2e7d4;--gold:#e0c28a;--panel:#ffffff0b;--line:#67573c;--muted:#c6bba8}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 system-ui,sans-serif}
+a{color:var(--gold)}header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav{max-width:1120px;margin:auto;display:flex;align-items:center;gap:20px;padding:16px 24px;flex-wrap:wrap}nav a{text-decoration:none;font-size:14px}.brand{font:bold 23px Georgia;letter-spacing:5px;margin-right:auto}
+button,.button{font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:30px;padding:8px 16px;cursor:pointer;text-decoration:none;display:inline-block}
+main{max-width:1000px;margin:auto;padding:0 24px}section{padding:42px 0;border-bottom:1px solid var(--line)}
+h1,h2,h3{font-family:Georgia,serif;font-weight:normal;line-height:1.2}h1{font-size:clamp(42px,7vw,72px);margin:12px 0}h2{font-size:34px;margin:0 0 16px}h3{font-size:23px;margin:0 0 8px}
+.eyebrow{font-size:12px;letter-spacing:3px;text-transform:uppercase;color:var(--gold)}.muted{color:var(--muted)}.hero{text-align:center;padding:62px 0 36px}.hero p{font-size:19px;color:var(--muted)}
+.panel{padding:24px;background:var(--panel);border:1px solid var(--line);border-radius:16px;margin:16px 0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.reading{min-height:155px}.reading p{white-space:pre-line}
+.meta{display:flex;justify-content:center;gap:12px;align-items:center;flex-wrap:wrap;color:var(--muted)}
+.cta{background:var(--gold);color:var(--bg);border:0;border-radius:8px;padding:12px 22px}.date-row{display:flex;justify-content:center;gap:10px;align-items:center;flex-wrap:wrap;margin:22px 0}
+input[type=date]{font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:9px}
+.notice{border-left:3px solid var(--gold);padding:12px 18px;background:var(--panel)}footer{padding:32px 24px;text-align:center;color:var(--muted)}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+@media(max-width:680px){nav{gap:12px}.brand{width:100%}.grid{grid-template-columns:1fr}section{padding:32px 0}.panel{padding:19px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><nav aria-label="Navegación principal"><a class="brand" href="./">FIDES</a><a href="#lecturas">Lecturas</a><a href="#santoral">Santoral</a><a href="#calendario">Calendario</a><a href="./">Conoce Fides</a><button id="theme" type="button" aria-label="Cambiar tema">◐</button></nav></header>
+<main>
+<section class="hero" id="inicio">
+<p class="eyebrow">La Palabra de Dios cada día</p>
+<h1>Evangelio de hoy</h1>
+<p>Detente un momento, escucha la Palabra y deja que ilumine tu camino.</p>
+<div class="meta"><span id="date-label">Cargando fecha…</span><span>·</span><span id="season-label">Consultando calendario litúrgico</span></div>
+<div class="date-row"><button id="prev-day" type="button" aria-label="Día anterior">← Anterior</button><input id="day-picker" type="date" min="2026-01-01" max="2027-12-31" aria-label="Seleccionar fecha"><button id="next-day" type="button" aria-label="Día siguiente">Siguiente →</button></div>
+</section>
+<section id="lecturas">
+<p class="eyebrow">Liturgia de la Palabra</p><h2>Lecturas de la Misa</h2>
+<p id="celebration" class="lead muted">Consultando la celebración del día…</p>
+<div class="grid">
+<article class="panel reading"><h3>Primera lectura</h3><p id="first-reading" class="muted">Cargando referencia…</p></article>
+<article class="panel reading"><h3>Salmo responsorial</h3><p id="psalm" class="muted">Cargando referencia…</p></article>
+<article class="panel reading" id="second-card" hidden><h3>Segunda lectura</h3><p id="second-reading" class="muted"></p></article>
+<article class="panel reading"><h3>Evangelio</h3><p id="gospel" class="muted">Cargando referencia…</p></article>
+</div>
+<div class="notice"><p id="reading-note">Las referencias se consultan en el calendario litúrgico para México. Para leer los textos completos, consulta el Misal publicado por la Conferencia del Episcopado Mexicano.</p><a class="button cta" href="https://sistemas.cem.org.mx/Controller/Misal/get_misal.php" target="_blank" rel="noopener">Consultar el Misal de la CEM</a></div>
+</section>
+<section id="santoral">
+<p class="eyebrow">Testigos de santidad</p><h2>Santoral</h2>
+<div class="panel"><h3 id="saint-title">Celebración del día</h3><p id="saint-description" class="muted">La celebración y las memorias litúrgicas disponibles se mostrarán aquí cuando estén registradas en el calendario.</p><p class="muted" id="saint-source">Calendario litúrgico para México.</p></div>
+</section>
+<section id="calendario">
+<p class="eyebrow">Camina con la Iglesia</p><h2>Consulta otro día</h2>
+<p>Selecciona una fecha para consultar su celebración y las referencias de las lecturas correspondientes.</p>
+<div class="date-row"><input id="calendar-picker" type="date" min="2026-01-01" max="2027-12-31" aria-label="Fecha del calendario"><button class="cta" id="go-date" type="button">Ver ese día</button></div>
+</section>
+<section style="text-align:center">
+<p class="eyebrow">Una fe que acompaña tu vida</p><h2>Conoce Fides</h2>
+<p class="muted">Descubre una aplicación católica gratuita para la oración, la lectura bíblica y la formación espiritual.</p>
+<a class="button cta" href="./">Conoce Fides</a>
+</section>
+</main>
+<footer><p>Fides · Fortalece tu fe católica</p><p>Calendario litúrgico: Ambo Liturgical Calendars · México. Textos litúrgicos: <a href="https://sistemas.cem.org.mx/misal_app/" target="_blank" rel="noopener">Conferencia del Episcopado Mexicano</a>.</p><p><a href="./">Página principal de Fides</a></p></footer>
+<script>
+const root=document.documentElement;
+root.dataset.theme=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
+document.getElementById('theme').addEventListener('click',()=>{root.dataset.theme=root.dataset.theme==='dark'?'light':'dark'});
+const $=id=>document.getElementById(id);
+const isoDate=d=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
+const parseDate=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d,12)};
+const today=()=>{const n=new Date();return new Date(n.getFullYear(),n.getMonth(),n.getDate(),12)};
+let selected=today();
+function formatDate(d){return new Intl.DateTimeFormat('es-MX',{weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(d)}
+function showError(message){$('celebration').textContent=message;$('first-reading').textContent='No disponible';$('psalm').textContent='No disponible';$('gospel').textContent='No disponible';$('saint-title').textContent='Santoral no disponible';$('saint-description').textContent='No se pudo verificar la información para esta fecha. Consulta una fuente litúrgica.'}
+async function loadDay(d){
+ const key=isoDate(d);$('date-label').textContent=formatDate(d);$('day-picker').value=key;$('calendar-picker').value=key;
+ $('celebration').textContent='Consultando calendario litúrgico…';$('season-label').textContent='Calendario de México';$('saint-title').textContent='Celebración del día';$('saint-description').textContent='Buscando memorias litúrgicas…';
+ $('first-reading').textContent='Cargando…';$('psalm').textContent='Cargando…';$('gospel').textContent='Cargando…';$('second-card').hidden=true;
+ try{
+  const url='https://cdn.jsdelivr.net/gh/igorlaguiar/ambo-liturgical-calendars@v1/data/v1/ordinary/mexico/'+d.getFullYear()+'/'+key+'.json';
+  const response=await fetch(url);if(!response.ok)throw new Error('Sin datos para esta fecha');
+  const data=await response.json();
+  $('celebration').textContent=(data.celebration?.title?.es||'Celebración litúrgica')+' · '+(data.celebration?.rank?.name?.es||'');
+  $('season-label').textContent=data.season?.name?.es||'Calendario litúrgico';
+  const refs=data.readings||[];
+  const find=id=>refs.find(r=>r.id===id)?.citation||'No hay referencia registrada para esta celebración.';
+  $('first-reading').textContent=find('first-reading');$('psalm').textContent=find('responsorial-psalm');$('gospel').textContent=find('gospel');
+  const second=refs.find(r=>r.id==='second-reading');if(second){$('second-card').hidden=false;$('second-reading').textContent=second.citation}
+  const optional=(data.alternatives||[]).filter(x=>x&&x.title?.es).map(x=>x.title.es);
+  if(optional.length){$('saint-title').textContent=optional.join(' · ');$('saint-description').textContent='Memorias o celebraciones alternativas registradas para esta fecha. La celebración principal es: '+(data.celebration?.title?.es||'');}
+  else{$('saint-title').textContent=data.celebration?.title?.es||'Celebración del día';$('saint-description').textContent='El calendario consultado no registra una memoria santoral opcional para esta fecha. Esto no significa que no existan santos conmemorados en otros calendarios o martirologios.'}
+  $('reading-note').textContent='Se muestran las referencias bíblicas del calendario litúrgico para México. Los textos completos deben consultarse en el Misal de la Conferencia del Episcopado Mexicano.';
+ }catch(e){showError('No fue posible cargar el calendario de esta fecha. Intenta nuevamente o consulta el Misal de la CEM.')}
+}
+function changeDay(delta){const d=new Date(selected);d.setDate(d.getDate()+delta);if(d.getFullYear()<2026||d.getFullYear()>2027)return;selected=d;loadDay(selected)}
+$('prev-day').addEventListener('click',()=>changeDay(-1));$('next-day').addEventListener('click',()=>changeDay(1));
+$('day-picker').addEventListener('change',e=>{if(e.target.value){selected=parseDate(e.target.value);loadDay(selected)}});
+$('go-date').addEventListener('click',()=>{if($('calendar-picker').value){selected=parseDate($('calendar-picker').value);loadDay(selected);window.scrollTo({top:0,behavior:'smooth'})}});
+loadDay(selected);
+</script>
+</body></html>
