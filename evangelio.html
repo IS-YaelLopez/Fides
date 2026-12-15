@@ -85,9 +85,43 @@ async function loadDay(d){
   $('celebration').textContent=(data.celebration?.title?.es||'Celebración litúrgica')+' · '+(data.celebration?.rank?.name?.es||'');
   $('season-label').textContent=data.season?.name?.es||'Calendario litúrgico';
   const refs=data.readings||[];
+  const bookNames={
+   'Genesis':'Gn','Exodus':'Éx','Leviticus':'Lv','Numbers':'Nm','Deuteronomy':'Dt',
+   'Joshua':'Jos','Judges':'Jue','Ruth':'Rut','1 Samuel':'1 Sam','2 Samuel':'2 Sam',
+   '1 Kings':'1 Re','2 Kings':'2 Re','1 Chronicles':'1 Cr','2 Chronicles':'2 Cr',
+   'Ezra':'Esd','Nehemiah':'Neh','Tobit':'Tob','Judith':'Jdt','Esther':'Est',
+   'Job':'Job','Psalms':'Sal','Psalm':'Sal','Ps':'Sal','Proverbs':'Prov','Ecclesiastes':'Ecl',
+   'Song of Songs':'Cant','Wisdom':'Sab','Sirach':'Eclo','Isaiah':'Is','Jeremiah':'Jer',
+   'Lamentations':'Lam','Baruch':'Bar','Ezekiel':'Ez','Daniel':'Dan','Hosea':'Os',
+   'Joel':'Jl','Amos':'Am','Obadiah':'Abd','Jonah':'Jon','Micah':'Miq','Nahum':'Nah',
+   'Habakkuk':'Hab','Zephaniah':'Sof','Haggai':'Ag','Zechariah':'Zac','Malachi':'Mal',
+   'Matthew':'Mt','Matt':'Mt','Mark':'Mc','Luke':'Lc','John':'Jn','Acts':'Hch',
+   'Romans':'Rom','1 Corinthians':'1 Cor','2 Corinthians':'2 Cor','Galatians':'Gál',
+   'Ephesians':'Ef','Philippians':'Flp','Colossians':'Col','1 Thessalonians':'1 Tes',
+   '2 Thessalonians':'2 Tes','1 Timothy':'1 Tim','2 Timothy':'2 Tim','Titus':'Tit',
+   'Philemon':'Flm','Hebrews':'Heb','James':'Sant','1 Peter':'1 Pe','2 Peter':'2 Pe',
+   '1 John':'1 Jn','2 John':'2 Jn','3 John':'3 Jn','Jude':'Jds','Revelation':'Ap'
+  };
+  function formatCitation(value){
+   let citation=String(value||'');
+   for(const [name,abbr] of Object.entries(bookNames).sort((a,b)=>b[0].length-a[0].length)){
+    citation=citation.replace(new RegExp('\\b'+name.replace(/[.*+?^${}()|[\\]\\\\]/g,'\\\\  const refs=data.readings||[];
   const find=id=>refs.find(r=>r.id===id)?.citation||'No hay referencia registrada para esta celebración.';
   $('first-reading').textContent=find('first-reading');$('psalm').textContent=find('responsorial-psalm');$('gospel').textContent=find('gospel');
-  const second=refs.find(r=>r.id==='second-reading');if(second){$('second-card').hidden=false;$('second-reading').textContent=second.citation}
+  const second=refs.find(r=>r.id==='second-reading');if(second){$('second-card').hidden=false;$('second-reading').textContent=second.citation}')+'\\b','gi'),abbr);
+   }
+   citation=citation.replace(/\\s+and\\s+/gi,' y ');
+   const colon=citation.indexOf(':');
+   if(colon!==-1){
+    const head=citation.slice(0,colon).trim();
+    const verses=citation.slice(colon+1).replace(/,\\s*/g,'.').trim();
+    citation=head+', '+verses;
+   }
+   return citation;
+  }
+  const find=id=>formatCitation(refs.find(r=>r.id===id)?.citation)||'No hay referencia registrada para esta celebración.';
+  $('first-reading').textContent=find('first-reading');$('psalm').textContent=find('responsorial-psalm');$('gospel').textContent=find('gospel');
+  const second=refs.find(r=>r.id==='second-reading');if(second){$('second-card').hidden=false;$('second-reading').textContent=formatCitation(second.citation)}
   const optional=(data.alternatives||[]).filter(x=>x&&x.title?.es).map(x=>x.title.es);
   if(optional.length){$('saint-title').textContent=optional.join(' · ');$('saint-description').textContent='Memorias o celebraciones alternativas registradas para esta fecha. La celebración principal es: '+(data.celebration?.title?.es||'');}
   else{$('saint-title').textContent=data.celebration?.title?.es||'Celebración del día';$('saint-description').textContent='El calendario consultado no registra una memoria santoral opcional para esta fecha. Esto no significa que no existan santos conmemorados en otros calendarios o martirologios.'}
